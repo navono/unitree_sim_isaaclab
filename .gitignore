@@ -122,3 +122,7 @@ data/
 assets/
 assets.*
 assets
+tasks/utils/__pycache__/
+tasks/utils/__pycache__
+**/__pycache__/
+**/*.pyc

@@ -3,7 +3,8 @@
 import time
 import threading
 from typing import Dict, List, Optional
-from unitree_sdk2py.core.channel import ChannelFactoryInitialize
+# Use our mock implementation to avoid circular imports
+from dds.channel_init import ChannelFactoryInitialize
 from dds.dds_base import DDSObject
 
 

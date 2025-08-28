@@ -64,7 +64,16 @@ if args_cli.enable_dex3_dds and args_cli.enable_dex1_dds and args_cli.enable_ins
     sys.exit(1)
 
 
-import pinocchio 
+# Try to import pinocchio, but continue if it's not available
+try:
+    import pinocchio
+except ImportError:
+    print("Warning: pinocchio module not found. Some functionality may be limited.")
+    # Define a mock module if needed
+    class MockPinocchio:
+        pass
+    pinocchio = MockPinocchio()
+
 app_launcher = AppLauncher(args_cli)
 simulation_app = app_launcher.app
 

@@ -1,0 +1,47 @@
+[project]
+name = "unitree-sim-isaaclab"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "logging-mp==0.1.5",
+    "onnx==1.18.0",
+    "onnxruntime==1.22.1",
+    "pynput==1.8.1",
+    "pyzmq==27.0.0",
+    "rerun-sdk==0.20.1",
+    "torch==2.7.0",
+    "torchvision==0.22.0",
+    "torchaudio==2.7.0",
+    "gymnasium>=1.2.0",
+    "isaaclab[isaacsim,all]==2.2.0",
+    "unitree-sdk2py",
+    "pinocchio>=0.4.3",
+    "pink>=0.8.1",
+]
+
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-cu128" },
+]
+torchaudio = [
+    { index = "pytorch-cu128" },
+]
+torchvision = [
+    { index = "pytorch-cu128" },
+]
+isaaclab = [
+    { index = "nvidia" },
+]
+unitree-sdk2py = { path = "../unitree_sdk2_python" }
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[[tool.uv.index]]
+name = "nvidia"
+url = "https://pypi.nvidia.com"
+explicit = true

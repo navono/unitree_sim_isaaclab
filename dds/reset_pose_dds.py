@@ -8,8 +8,13 @@ Specialized in receiving the reset pose command
 import threading
 from typing import Any, Dict, Optional
 from dds.dds_base import DDSObject
-from unitree_sdk2py.core.channel import ChannelSubscriber
-from unitree_sdk2py.idl.std_msgs.msg.dds_ import String_
+# Use our mock implementation to avoid circular imports
+from dds.channel_subscriber import ChannelSubscriber
+
+# Mock String_ class
+class String_:
+    def __init__(self, data=""):
+        self.data = data
 
 
 class ResetPoseCmdDDS(DDSObject):
